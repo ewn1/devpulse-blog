@@ -1,6 +1,7 @@
 from django.urls import path
-from .views import PostView
+from site_python import views
 
 urlpatterns = [
-    path('', PostView.as_view(), name='home'),
+    path('', views.PostView.as_view(), name='home'),
+    path('<slug:slug>/', views.PostDetail.as_view(), name='post_detail'),
 ]
